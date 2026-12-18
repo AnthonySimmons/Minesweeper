@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Android/Minesweeper.csproj" />
+  <Properties Name="MonoDevelopProperties">
+    <Property Name="StartupItem" Value="Android\Minesweeper.csproj" />
+  </Properties>
+</Solution>

@@ -171,11 +171,12 @@ namespace Minesweeper
 
 			Label flagLabel = new Label ();
 			flagLabel.Text = "Flag:";
-			flagLabel.XAlign = TextAlignment.End;
-			flagLabel.Font = Font.BoldSystemFontOfSize (18);
+			flagLabel.HorizontalTextAlignment = TextAlignment.End;
+			flagLabel.FontAttributes = FontAttributes.Bold;
+			flagLabel.FontSize = 18;
 			flagLabel.HeightRequest = btnSize;
 			flagLabel.WidthRequest = btnSize * 2;
-			flagLabel.XAlign = TextAlignment.Center;
+			flagLabel.HorizontalTextAlignment = TextAlignment.Center;
 
 			Switch flagSwitch = new Switch ();
 			flagSwitch.HeightRequest = btnSize;
@@ -197,7 +198,8 @@ namespace Minesweeper
 			timerLabel = new Label ();
 			timerLabel.HeightRequest = btnSize;
 			timerLabel.WidthRequest = btnSize * 3;
-			timerLabel.Font = Font.BoldSystemFontOfSize (btnSize - 5);
+			timerLabel.FontAttributes = FontAttributes.Bold;
+			timerLabel.FontSize = btnSize - 5;
 
 			if (IsVertical) 
 			{
@@ -237,17 +239,17 @@ namespace Minesweeper
 		{
 			Label title = new Label ();
 
-			Font font = Font.BoldSystemFontOfSize (btnSize);
-
-			title.Font = font;
-			title.XAlign = TextAlignment.Center;
-			title.YAlign = TextAlignment.Center;
+			title.FontAttributes = FontAttributes.Bold;
+			title.FontSize = btnSize;
+			title.HorizontalTextAlignment = TextAlignment.Center;
+			title.VerticalTextAlignment = TextAlignment.Center;
 
 			title.Text = "Minesweeper";
 			title.TextColor = Color.White;
 			title.HeightRequest = btnSize;
-			title.Font = Font.BoldSystemFontOfSize (24);
-			title.XAlign = TextAlignment.Center;
+			title.FontAttributes = FontAttributes.Bold;
+			title.FontSize = 24;
+			title.HorizontalTextAlignment = TextAlignment.Center;
 
 			if(IsVertical)
 			{
@@ -272,8 +274,8 @@ namespace Minesweeper
 					mButton.WidthRequest = btnSize;
 					mButton.HeightRequest = btnSize;
 					//mButton.Location = new Point(i * btnSize + border, j * btnSize + border);
-					mButton.Font = Font.SystemFontOfSize (btnSize / 2);
-					mButton.BorderRadius = 2;
+					mButton.FontSize = btnSize / 2;
+					mButton.CornerRadius = 2;
 					mButton.IsEnabled = !(mineField.Cells [i, j].IsRevealed);
 
 					if (!mButton.IsEnabled) 
@@ -350,7 +352,7 @@ namespace Minesweeper
 
 
 				TapGestureRecognizer tapGestureRecognizer = new TapGestureRecognizer ();
-				tapGestureRecognizer.TappedCallback += (s, e) => {
+				tapGestureRecognizer.Tapped += (s, e) => {
 					Button btn = MineButtons.FirstOrDefault(m => m.ClassId == id);
 					if(btn != null)
 					{

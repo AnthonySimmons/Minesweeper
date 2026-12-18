@@ -1,2 +1,5 @@
 Android\bin
 Android\obj
+.vs/**
+**/bin/**
+**/obj/**

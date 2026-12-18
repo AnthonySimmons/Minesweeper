@@ -3,12 +3,11 @@ using Xamarin.Forms;
 
 namespace Minesweeper
 {
-	public class App
+	public class App : Application
 	{
-		public static Page GetMainPage ()
-		{	
-			return new GameGrid (null, 0, 0);
-
+		public App ()
+		{
+			MainPage = Android.MineFieldFactory.GameGrid;
 		}
 	}
 }
